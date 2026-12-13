@@ -337,6 +337,38 @@
     draw();
   }
 
+  var layoutCache = { key: '', fs: 20, labels: [] };
+
+  function labelLayout(S, R, n) {
+    var key = names.join('\u0001') + '|' + Math.round(S);
+    if (layoutCache.key === key) return layoutCache;
+
+    var maxW = R * 0.6;
+    var fs = Math.max(9, Math.min(26, S * 0.047, (TAU * R / n) * 0.5));
+
+    // one shared size for every name: shrink until the longest name fits
+    ctx.font = '800 ' + fs + 'px ' + FONT;
+    while (fs > 9) {
+      var fits = true;
+      for (var i = 0; i < n; i++) {
+        if (ctx.measureText(names[i]).width > maxW) { fits = false; break; }
+      }
+      if (fits) break;
+      fs -= 1;
+      ctx.font = '800 ' + fs + 'px ' + FONT;
+    }
+
+    var labels = names.map(function (nm) {
+      if (ctx.measureText(nm).width <= maxW) return nm;
+      var t = nm;
+      while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+      return t + '…';
+    });
+
+    layoutCache = { key: key, fs: fs, labels: labels };
+    return layoutCache;
+  }
+
   function draw() {
     var S = canvas.clientWidth || 560;
     var cx = S / 2;
@@ -365,6 +397,7 @@
     }
 
     var seg = TAU / n;
+    var layout = labelLayout(S, R, n);
 
     ctx.save();
     ctx.translate(cx, cy);
@@ -393,25 +426,8 @@
       ctx.shadowBlur = 3;
       ctx.shadowOffsetY = 1;
 
-      var fs = Math.min(26, Math.max(9, S * 0.047));
-      var bySeg = (TAU * R / n) * 0.55;
-      fs = Math.max(9, Math.min(fs, bySeg));
-      var maxW = R * 0.6;
-      var label = names[i];
-
-      ctx.font = '800 ' + fs + 'px ' + FONT;
-      while (fs > 10 && ctx.measureText(label).width > maxW) {
-        fs -= 1;
-        ctx.font = '800 ' + fs + 'px ' + FONT;
-      }
-      if (ctx.measureText(label).width > maxW) {
-        while (label.length > 1 && ctx.measureText(label + '…').width > maxW) {
-          label = label.slice(0, -1);
-        }
-        label += '…';
-      }
-
-      ctx.fillText(label, R * 0.88, 0);
+      ctx.font = '800 ' + layout.fs + 'px ' + FONT;
+      ctx.fillText(layout.labels[i], R * 0.88, 0);
       ctx.restore();
     }
 
