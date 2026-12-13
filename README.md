@@ -28,9 +28,9 @@ python3 -m http.server 8000
 
 ## Live demo
 
-Once GitHub Pages is enabled, this repo is published at:
+This repo is published with GitHub Pages at:
 
-`https://<your-username>.github.io/wheel-of-names/`
+https://sisuykong123.github.io/wheel-of-name/
 
 ## License
 
