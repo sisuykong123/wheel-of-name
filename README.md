@@ -15,7 +15,7 @@ Works offline. No accounts, no build step, no dependencies.
 - Tick sound while spinning (can be muted)
 - Responsive layout for phone and desktop
 
-Default list: Suykong, Chheang, Chheng, Narith, Sithon.
+Default list: Sokha Chitra, Sokha Neath Nidin, Sokum Monorak, Sotan Tveneang, Soriep Vithyon, Sot Meng Heem, Sothy Neta Tara, Sok Komrong, Sok Sovannthay, Sun Kimheng, Sopheak Yon Si, Sophea Chatleng, Suy Chan Thavy, Sguon Rith, Siang Samnang, Siang Seyrith, Siang Khema, Siang Samnan, Siep Soksan, Siang Samrak, Seng Chhunrang, Seng Mengsan, Sethea Sokhpem, Se Sonita.
 
 ## Use it
 
