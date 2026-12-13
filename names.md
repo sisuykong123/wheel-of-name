@@ -1,6 +1,6 @@
 # Names / ឈ្មោះ
 
-The wheel uses these 24 names (Khmer script, as provided by the organizer).
+The wheel uses these 48 names (Khmer script, as provided by the organizer).
 
 |No.|Name|
 |---|---|
@@ -28,5 +28,29 @@ The wheel uses these 24 names (Khmer script, as provided by the organizer).
 |22|សេង ម៉េងលាង|
 |23|សេដ្ឋា សុខជេម|
 |24|សៃ សុនីកា|
+|25|សែប សុជាតិ|
+|26|សោធិន សុខលាភ|
+|27|សោម សុភា|
+|28|សៅ កញ្ញា|
+|29|សៅ ស៊ីស៊ុយក្រុង|
+|30|ស្រេង ឆេងណា|
+|31|ស្វាយ រតនា|
+|32|ហិន ម៉េងហាក់|
+|33|ហិល សារ:|
+|34|ហាក់ ស៊ីងហុង|
+|35|ហាវ សេងថុង|
+|36|ហ៊ិន ខេមរ៉ា|
+|37|ហុង ណារ៉ូច|
+|38|ហុង សុងហេង|
+|39|ហុញ សាងហ័រ|
+|40|ហុន សុខលាភ|
+|41|ហ៊ុយ ម៉េងលាង|
+|42|ហ៊ុយ សុធីរៈ|
+|43|ហ្វូ លីហ្វូវ|
+|44|ហ្វឿន បញ្ញា|
+|45|ហ្វុយ សំណាង|
+|46|ហឿង លីហ្សា|
+|47|ហឿន សុខា|
+|48|ហឿង មួយល័ក្ខ|
 
 > To change the list, edit the names box in the app or edit `DEFAULT_NAMES` in `index.html`.
