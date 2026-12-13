@@ -232,17 +232,17 @@
   'use strict';
 
   var TAU = Math.PI * 2;
-  var FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  var FONT = '"Noto Sans Khmer", "Khmer OS Battambang", "Inter Khmer Looped", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
   var COLORS = ['#ef4444', '#f97316', '#ca8a04', '#22c55e', '#14b8a6',
                 '#3b82f6', '#6366f1', '#a855f7', '#ec4899', '#64748b'];
-  var STORE_KEY = 'wheel-of-names-v2';
+  var STORE_KEY = 'wheel-of-names-v3';
   var DEFAULT_NAMES = [
-    'Sokha Chitra', 'Sokha Neath Nidin', 'Sokum Monorak', 'Sotan Tveneang',
-    'Soriep Vithyon', 'Sot Meng Heem', 'Sothy Neta Tara', 'Sok Komrong',
-    'Sok Sovannthay', 'Sun Kimheng', 'Sopheak Yon Si', 'Sophea Chatleng',
-    'Suy Chan Thavy', 'Sguon Rith', 'Siang Samnang', 'Siang Seyrith',
-    'Siang Khema', 'Siang Samnan', 'Siep Soksan', 'Siang Samrak',
-    'Seng Chhunrang', 'Seng Mengsan', 'Sethea Sokhpem', 'Se Sonita'
+    'សុខា ចិត្រា', 'សុខា នាថ និទិន', 'សុគំ មនោរក', 'សុតាន ទ្វេនាង',
+    'សុរិប វិទ្យុន', 'សុត ម៉េង ហ៊ីម', 'សុធី នេតា តារា', 'សុខ កំរុង',
+    'សុខ សុវណ្ណថៃ', 'ស៊ុន គីមហេង', 'សុភ័ក្ត្រ យុន ស៊ី', 'សុភា ចាត់ឡេង',
+    'សុយ ចាន់ ថាវី', 'ស្គុន រិត', 'សៀង សំណាង', 'សៀង សេរិត',
+    'សៀង ខេមា', 'សៀង សំណាន', 'សៀប សុខសាន្ត', 'សៀង សំរាក',
+    'សេង ជួនរ៉ាង', 'សេង ម៉េងសាន', 'សេដ្ឋា សុខភេម', 'សេ សូនីតា'
   ];
 
   var canvas = document.getElementById('wheel');
@@ -393,7 +393,7 @@
       ctx.shadowBlur = 3;
       ctx.shadowOffsetY = 1;
 
-      var fs = Math.min(30, Math.max(10, S * 0.05));
+      var fs = Math.min(26, Math.max(9, S * 0.047));
       var bySeg = (TAU * R / n) * 0.55;
       fs = Math.max(9, Math.min(fs, bySeg));
       var maxW = R * 0.6;
