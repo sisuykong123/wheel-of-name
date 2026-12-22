@@ -184,6 +184,19 @@
     position:fixed;inset:0;width:100%;height:100%;
     pointer-events:none;z-index:55;
   }
+  #fireworksVideo{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    pointer-events:none;
+    z-index:56;
+    mix-blend-mode:screen; /* ជួយឱ្យផ្ទៃខ្មៅនៃវីដេអូថ្លា ឃើញតែកាំជ្រួច */
+    opacity:0;
+    transition:opacity 0.4s ease;
+  }
+  #fireworksVideo.show{opacity:1}
   .overlay{
     position:fixed;inset:0;display:grid;place-items:center;padding:20px;
     background:rgba(4,7,18,.66);
@@ -283,6 +296,7 @@
 </div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
+<video id="fireworksVideo" src="fireworks.mp4" muted loop playsinline aria-hidden="true"></video>
 
 <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayName">
   <div class="card">
@@ -336,6 +350,7 @@
   var overlayName = document.getElementById('overlayName');
   var againBtn = document.getElementById('againBtn');
   var closeBtn = document.getElementById('closeBtn');
+  var fireworksVideo = document.getElementById('fireworksVideo');
   var pickInput = document.getElementById('pickCount');
   var pickMinus = document.getElementById('pickMinus');
   var pickPlus = document.getElementById('pickPlus');
@@ -807,11 +822,21 @@
   function showOverlay(text) {
     fitOverlayName(text);
     overlay.classList.add('show');
+    if (fireworksVideo) {
+      try { fireworksVideo.currentTime = 0; } catch (e) { /* not loaded yet */ }
+      fireworksVideo.classList.add('show');
+      var playPromise = fireworksVideo.play();
+      if (playPromise && playPromise.catch) playPromise.catch(function () {});
+    }
     setTimeout(function () { againBtn.focus(); }, 60);
   }
 
   function hideOverlay() {
     overlay.classList.remove('show');
+    if (fireworksVideo) {
+      fireworksVideo.classList.remove('show');
+      fireworksVideo.pause();
+    }
   }
 
   againBtn.addEventListener('click', function () {
