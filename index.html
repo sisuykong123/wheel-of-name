@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1020">
 <title>Wheel of Names</title>
 <meta name="description" content="Spin the wheel of names to pick a random winner. Free online name picker and lucky draw tool.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E"> 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0b1020;
@@ -60,7 +60,10 @@
     aspect-ratio:1;
     filter:drop-shadow(0 24px 50px rgba(0,0,0,.45));
   }
-  #wheel{width:100%;height:100%;display:block;border-radius:50%;cursor:pointer;outline:none;touch-action:manipulation}
+  #wheel{
+    width:100%;height:100%;display:block;border-radius:50%;
+    cursor:pointer;outline:none;touch-action:manipulation;
+  }
   #wheel:focus-visible{box-shadow:0 0 0 4px rgba(124,92,255,.55)}
   .pointer{
     position:absolute;top:-6px;left:50%;transform:translateX(-50%);
@@ -80,6 +83,7 @@
     font-size:clamp(11px,2.4vw,18px);
     letter-spacing:.14em;
     cursor:pointer;z-index:6;
+    touch-action:manipulation;
     box-shadow:0 14px 30px rgba(59,34,201,.55),inset 0 -6px 14px rgba(0,0,0,.25);
     transition:transform .15s,box-shadow .15s,opacity .15s;
   }
@@ -103,6 +107,7 @@
     background:rgba(8,12,28,.65);border:1px solid var(--line);border-radius:14px;
     color:var(--text);padding:12px 14px;
     font-family:inherit;font-size:16px;font-weight:500;line-height:1.55;outline:none;
+    -webkit-appearance:none;appearance:none;
   }
   textarea:focus{border-color:rgba(124,92,255,.7);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
   textarea:disabled{opacity:.6}
@@ -206,8 +211,8 @@
     object-fit:cover;
     pointer-events:none;
     z-index:-1;
-    mix-blend-mode:screen; /* កាត់ផ្ទៃខ្មៅនៃវីដេអូចេញ */
-    opacity:0.6; /* Adjust brightness (0.1 to 1.0) */
+    mix-blend-mode:screen;
+    opacity:0.6;
   }
   .overlay{
     position:fixed;inset:0;display:grid;place-items:center;padding:20px;
@@ -257,13 +262,19 @@
   @media (max-width:520px){
     body{background-attachment:scroll}
     .app{
-      padding:calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
     }
-    .hero{margin-bottom:14px}
-    .hero h1{font-size:clamp(24px,7.4vw,32px);margin-bottom:6px}
+    .hero{margin-bottom:12px}
+    .hero h1{font-size:clamp(24px,7.4vw,32px);margin-bottom:4px}
     .hero p{font-size:13px}
-    main{gap:16px}
-    .wheel-wrap{width:min(93vw,520px);width:min(93vw,520px,72dvh)}
+    main{gap:14px}
+    .wheel-wrap{width:min(94vw,520px,70dvh)}
+    .pointer{
+      top:-5px;
+      border-left:15px solid transparent;
+      border-right:15px solid transparent;
+      border-top:30px solid #fff;
+    }
     .spin-btn{border-width:3px;font-size:clamp(10px,3.6vw,15px);letter-spacing:.1em}
     .panel{padding:14px;border-radius:16px}
     textarea{height:132px;font-size:16px} /* 16px stops iOS zoom-on-focus */
@@ -288,7 +299,7 @@
     .overlay-actions{gap:8px}
     .primary,.overlay-actions .ghost{min-height:46px;padding:13px 16px;font-size:15px;flex:1 1 auto}
   }
-  /* short landscape phones: keep the wheel visible above the panel */
+  /* short landscape phones */
   @media (max-height:560px) and (orientation:landscape){
     body{background-attachment:scroll}
     .app{
@@ -306,7 +317,7 @@
 </style>
 </head>
 <body>
-<video id="fireworksVideo" src="fireworks.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+<video id="fireworksVideo" src="fireworks.mp4" autoplay muted loop playsinline webkit-playsinline aria-hidden="true"></video>
 <div class="app">
   <header class="hero">
     <h1>កងបង្វិលឈ្មោះ</h1>
@@ -355,7 +366,7 @@
     </aside>
   </main>
 
-  <footer>Click the wheel, the SPIN button, or press <kbd>Space</kbd> to spin.</footer>
+  <footer>Tap the wheel, the SPIN button, or press <kbd>Space</kbd> to spin.</footer>
 </div>
 
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -382,7 +393,7 @@
                 '#3b82f6', '#6366f1', '#a855f7', '#ec4899', '#64748b'];
   var STORE_KEY = 'wheel-of-names-v6';
   var PICK_KEY = 'wheel-of-names-pick-count';
-      var DEFAULT_NAMES = [
+  var DEFAULT_NAMES = [
     'សុខា ចិត្រា', 'សុខា នាថធនិន', 'សុខុម មនោរក្ស', 'សុគន្ធ រិទ្ធានុ',
     'សុយឿប រិនស៊ីង', 'សុត ម៉េងឃីម', 'សុធី រតនាគារ', 'សុន រ៉ាវុធ',
     'សុន សុវណ្ណរាជ្យ', 'ស៊ិន គឹមហេង', 'សុភ័ក្ត្រ យ៉ិនយិ', 'សុភាព ប៉ោឡេង',
@@ -394,7 +405,7 @@
     'ហិល សារ:', 'ហាក់ ស៊ីងហុង', 'ហាវ សេងថុង', 'ហ៊ិន ខេមរ៉ា',
     'ហុង ណារ៉ូច', 'ហុង សុងហេង', 'ហុញ សាងហ័រ', 'ហុន សុខលាភ',
     'ហ៊ុយ ម៉េងលាង', 'ហ៊ុយ សុធីរៈ', 'ហ្វូ លីហ្វូវ', 'ហ្វឿន បញ្ញា',
-    'ហ្វុយ សំណាង', 'ហឿង លីហ្សា', 'ហឿន សុខា', 'ហឿង មួយល័ក្ខ', 
+    'ហ្វុយ សំណាង', 'ហឿង លីហ្សា', 'ហឿន សុខា', 'ហឿង មួយល័ក្ខ',
     'អុន គីមស្រុង', 'អុន សុខហៃ', 'អែ សោភាតាវណ្ណ', 'អែម ស្រ៊ិនភក្តី'
   ];
 
@@ -415,6 +426,12 @@
   var pickInput = document.getElementById('pickCount');
   var pickMinus = document.getElementById('pickMinus');
   var pickPlus = document.getElementById('pickPlus');
+  var fwVideo = document.getElementById('fireworksVideo');
+
+  // Safely attempt background video autoplay on mobile browsers
+  if (fwVideo) {
+    fwVideo.play().catch(function () { /* ignore autoplay block */ });
+  }
 
   var names = [];
   var rot = -0.32;
@@ -422,6 +439,7 @@
   var audioCtx = null;
   var lastTickAt = 0;
   var pickCount = 1;
+  var lastWheelSize = 0;
 
   /* ---------- names & storage ---------- */
 
@@ -525,8 +543,10 @@
 
   /* ---------- drawing ---------- */
 
-  function resize() {
-    var size = canvas.clientWidth || 560;
+  function resize(force) {
+    var size = Math.round(canvas.clientWidth || 560);
+    if (!force && Math.abs(size - lastWheelSize) < 2) return;
+    lastWheelSize = size;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(size * dpr);
     canvas.height = Math.round(size * dpr);
@@ -543,7 +563,6 @@
     var maxW = R * 0.6;
     var fs = Math.max(9, Math.min(26, S * 0.047, (TAU * R / n) * 0.5));
 
-    // one shared size for every name: shrink until the longest name fits
     ctx.font = '800 ' + fs + 'px ' + FONT;
     while (fs > 9) {
       var fits = true;
@@ -600,6 +619,10 @@
     ctx.translate(cx, cy);
     ctx.rotate(rot);
 
+    ctx.font = '800 ' + layout.fs + 'px ' + FONT;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+
     for (var i = 0; i < n; i++) {
       var a0 = i * seg;
       var a1 = a0 + seg;
@@ -616,14 +639,7 @@
 
       ctx.save();
       ctx.rotate(a0 + seg / 2);
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
       ctx.fillStyle = '#fff';
-      ctx.shadowColor = 'rgba(0,0,0,.28)';
-      ctx.shadowBlur = 3;
-      ctx.shadowOffsetY = 1;
-
-      ctx.font = '800 ' + layout.fs + 'px ' + FONT;
       ctx.fillText(layout.labels[i], R * 0.88, 0);
       ctx.restore();
     }
@@ -699,17 +715,6 @@
     updatePickUI();
   }
 
-  // choose k distinct random indices out of n
-  function pickIndices(n, k) {
-    var idx = [];
-    for (var i = 0; i < n; i++) idx.push(i);
-    for (var a = n - 1; a > 0; a--) {
-      var b = Math.floor(Math.random() * (a + 1));
-      var t = idx[a]; idx[a] = idx[b]; idx[b] = t;
-    }
-    return idx.slice(0, k);
-  }
-
   var session = null;
   var winnerLabelEl = document.getElementById('winnerLabel');
   var bannerEl = document.getElementById('banner');
@@ -726,7 +731,6 @@
     bannerEl.classList.remove('show');
   }
 
-  // start a round: "pickCount" separate spins, one name each
   function spin() {
     if (spinning) return;
     if (names.length === 0) {
@@ -754,7 +758,6 @@
     winnerNameEl.textContent = formatResult(list);
 
     if (done < k) {
-      // show this spin's result, then continue with the next spin
       winnerLabelEl.textContent = 'SHOW THE NAME · ' + done + '/' + k;
       showBanner('Spin ' + done + ' of ' + k, names[idx]);
       fanfare();
@@ -777,7 +780,6 @@
     var seg = TAU / n;
     var pointer = -Math.PI / 2;
 
-    // pick a random name that hasn't been picked yet in this round
     var avail = [];
     for (var a = 0; a < n; a++) {
       if (session.picks.indexOf(a) < 0) avail.push(a);
@@ -865,13 +867,11 @@
       return isNaN(v) ? size * 1.4 : v;
     }
 
-    // dynamic sizing: keep everything within a sensible number of lines
     while (size > min && overlayName.scrollHeight > lineHeight() * maxLines + 1) {
       size -= 1;
       overlayName.style.fontSize = size + 'px';
     }
 
-    // safety: never overflow horizontally on one unbroken word
     var guard = 0;
     while (size > min && overlayName.scrollWidth > overlayName.clientWidth + 1 && guard < 40) {
       size -= 1;
@@ -1004,10 +1004,9 @@
 
   window.addEventListener('resize', function () {
     fitConfetti();
-    resize();
+    resize(false);
   });
 
-  // Font loading check: re-measure/draw once the Khmer font is really available
   function refreshAfterFonts() {
     layoutCache.key = '';
     draw();
@@ -1024,11 +1023,11 @@
   }
 
   if (window.ResizeObserver) {
-    new ResizeObserver(resize).observe(canvas.parentElement);
+    new ResizeObserver(function () { resize(false); }).observe(canvas.parentElement);
   }
 
   fitConfetti();
-  resize();
+  resize(true);
   updatePickUI();
   setBusy(false);
 })();
